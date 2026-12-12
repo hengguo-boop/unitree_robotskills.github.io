@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unitree RobotSkills — 机器人技能框架 · Open Source</title>
+<meta name="description" content="Unitree RobotSkills — Unitree's official open-source skill library for R1-D, R1-7a and G1-D. Plug a skill into your agent and the robot does the work. Open-sourced in Hangzhou, 2026.12.11.">
+<meta name="theme-color" content="#07080a">
+<meta property="og:title" content="Unitree RobotSkills — The robot skill framework">
+<meta property="og:description" content="17 skills. 3 robots. Zero training. Open source, 2026.12.11, Hangzhou.">
+<meta property="og:image" content="assets/preview_navigation.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307080a'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23f5f3ee'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f5f3ee' stroke-width='1.2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site/style.css?v=477a0bdb">
+<noscript><style>.hero-body{opacity:1!important}.hero-title .word{transform:none!important}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <span class="brand-dot" aria-hidden="true"></span>
+    <span class="brand-name">UNITREE</span>
+    <span class="brand-sep">/</span>
+    <span class="brand-name">ROBOTSKILLS</span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#system"><em data-i18n="nav.system">系统</em></a>
+    <a href="#films"><em data-i18n="nav.films">全部影片</em></a>
+    <a href="#skills"><em data-i18n="nav.skills">技能库</em></a>
+    <a class="nav-ext" href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">GitHub&nbsp;↗</a>
+  </nav>
+  <button class="lang" id="lang-toggle" type="button" aria-label="Switch language / 切换语言">
+    <span id="lang-label">EN</span>
+  </button>
+</header>
+
+<main id="top">
+
+  <!-- ─── HERO / 星空散步 ─────────────────────────────── -->
+  <section class="hero" id="hero">
+    <!-- every film as a star: assembled into one wall, then scattered. Built by main.js from site/data.js -->
+    <div class="cosmos" id="cosmos"></div>
+
+    <div class="hero-body">
+      <p class="hero-kicker mono reveal" data-i18n="hero.kicker">UNITREE · 官方开源技能库</p>
+      <h1 class="hero-title" aria-label="Robot Skills">
+        <span class="line"><span class="word">ROBOT</span></span>
+        <span class="line"><span class="word">SKILLS</span><span class="hero-index mono">— <b id="stat-skills-hero">17</b></span></span>
+      </h1>
+      <p class="hero-sub reveal" data-i18n="hero.sub">把技能接到你的 agent，机器人自己动手：画画、下棋、做饭、收拾房间。不采数据，不训模型。</p>
+    </div>
+
+    <div class="hero-foot">
+      <a class="scroll-cue" href="#launch"><span class="scroll-line" aria-hidden="true"></span><span data-i18n="hero.scroll">向下滚动</span></a>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─────────────────────────────────────── -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>PLUG INTO YOUR AGENT</span><i>✳</i><span>NO DATA COLLECTION</span><i>✳</i><span>NO MODEL TRAINING</span><i>✳</i><span>REAL ROBOTS · REAL TASKS</span><i>✳</i>
+      <span>PLUG INTO YOUR AGENT</span><i>✳</i><span>NO DATA COLLECTION</span><i>✳</i><span>NO MODEL TRAINING</span><i>✳</i><span>REAL ROBOTS · REAL TASKS</span><i>✳</i>
+    </div>
+  </div>
+
+  <!-- ─── 01 INTRO / LAUNCH FILM ─────────────────────── -->
+  <section class="section intro" id="launch">
+    <div class="intro-head reveal">
+      <p class="eyebrow mono"><span data-i18n="intro.eyebrow">OPEN-SOURCE ROBOT SKILL FRAMEWORK</span></p>
+      <h1 class="intro-name">Unitree RobotSkills</h1>
+      <p class="intro-sub" data-i18n="intro.sub">一个技能库，所有机器人</p>
+      <div class="intro-links">
+        <a class="pill" href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6.5 4 12l4.5 5.5M15.5 6.5 20 12l-4.5 5.5"/></svg>CODE
+        </a>
+        <a class="pill" data-doc="readme" href="https://github.com/unitreerobotics/unitree_robotskills/blob/main/README.zh.md" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h9l3 3v13H6zM9.5 12h5M9.5 15.5h5"/></svg>README
+        </a>
+        <a class="pill" data-doc="conv" href="https://github.com/unitreerobotics/unitree_robotskills/blob/main/docs/skill-conventions.zh.md" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 4-8 4-8-4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg><span data-i18n="intro.docs">技能规范</span>
+        </a>
+      </div>
+      <p class="intro-lead" data-i18n="intro.lead">Unitree RobotSkills 是宇树官方开源的机器人技能库。只要你有一台宇树机器人，把这里的技能接入 Codex、Claude Code 等 Agent，机器人就能完成绘画、下棋、整理桌面等任务，不需要采集数据，也不需要训练模型。</p>
+    </div>
+
+    <figure class="film-stage reveal">
+      <div class="film-slate" aria-hidden="true">
+        <span class="mono">UNITREE ROBOTSKILLS · FILM 01</span>
+        <span class="slate-date">2026.12.11</span>
+        <span class="slate-play" aria-hidden="true"><i></i></span>
+        <span class="mono" data-i18n="launch.slate">完整版发布影片</span>
+        <span class="film-note mono">assets/launch.mp4</span>
+      </div>
+      <video id="launch-video" class="launch-video" controls playsinline preload="metadata"
+             disablepictureinpicture controlslist="nopictureinpicture"
+             src="assets/launch.mp4" data-i18n-aria="launch.play">
+        <track kind="captions">
+      </video>
+      <figcaption class="film-cap mono">
+        <span>FILM / 2026.12.11 / HANGZHOU</span>
+        <span data-i18n="launch.cap">完整发布影片</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ─── 01 SYSTEM ───────────────────────────────────── -->
+  <section class="section system" id="system">
+    <div class="section-head reveal">
+      <span class="label mono"><b>01</b> · <span data-i18n="system.label">系统</span></span>
+      <h2 class="section-title" data-i18n="system.title">模型与 harness 在上层推理，RobotSkills 在中间编排，R1-D、R1-7a、G1-D 在下面执行。</h2>
+    </div>
+
+    <figure class="arch reveal">
+      <img src="assets/architecture.png" alt="RobotSkills architecture — agent harnesses and models on top, the RobotSkills library in the middle, R1-D / R1-7a / G1-D robots below" loading="lazy">
+      <figcaption class="mono">FIG. 01 — ARCHITECTURE</figcaption>
+    </figure>
+  </section>
+
+  <!-- ─── 02 FILMS ────────────────────────────────────── -->
+  <section class="section films" id="films">
+    <div class="section-head reveal">
+      <span class="label mono"><b>02</b> · <span data-i18n="films.label">全部影片</span></span>
+      <h2 class="section-title" data-i18n="films.title">真实机器人，真实任务</h2>
+      <p class="section-desc" data-i18n="films.desc">每一段都来自真机验证。悬停预览，点击播放完整影片。</p>
+    </div>
+
+    <p class="count-note mono reveal" id="film-count"></p>
+
+    <div class="filters reveal" role="tablist" aria-label="Filter">
+      <button class="chip is-on" data-filter="all" role="tab" aria-selected="true" data-i18n="filter.all">全部</button>
+      <button class="chip" data-filter="R1-D" role="tab" aria-selected="false">R1-D</button>
+      <button class="chip" data-filter="R1-7a" role="tab" aria-selected="false">R1-7a</button>
+      <button class="chip" data-filter="G1-D" role="tab" aria-selected="false">G1-D</button>
+    </div>
+
+    <div class="film-grid" id="film-grid"><!-- built by main.js --></div>
+  </section>
+
+  <!-- ─── 03 SKILLS ───────────────────────────────────── -->
+  <section class="section skills" id="skills">
+    <div class="section-head reveal">
+      <span class="label mono"><b>03</b> · <span data-i18n="skills.label">技能库</span></span>
+      <h2 class="section-title" data-i18n="skills.title">一个任务，一个技能</h2>
+      <p class="section-desc" data-i18n="skills.desc">点开任意一行，读取该技能在 GitHub 上的 SKILL.md。悬停可预览真机画面。</p>
+    </div>
+
+    <div class="skill-summary reveal" id="skill-summary"><!-- built by main.js --></div>
+
+    <div class="skill-table reveal" id="skill-table" role="list">
+      <div class="skill-row skill-head mono" aria-hidden="true">
+        <span></span>
+        <span data-i18n="skills.col.task">任务</span>
+        <span data-i18n="skills.col.id">技能</span>
+        <span data-i18n="skills.col.robot">机器人</span>
+        <span data-i18n="skills.col.model">模型</span>
+        <span></span>
+      </div>
+      <!-- rows built by main.js -->
+    </div>
+
+    <p class="footnote mono" data-i18n="skills.note">六项 R1-D 家务技能的端到端硬件验证仍在进行中。</p>
+  </section>
+
+  <!-- ─── FOOTER ──────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-marquee" aria-hidden="true">ROBOTSKILLS</div>
+    <div class="footer-grid">
+      <div>
+        <p class="mono" data-i18n="footer.mission">我们的目标：让 AI agent 在物理世界里动手 —— 一步一步，一个技能一个技能地实现。</p>
+      </div>
+      <nav class="footer-links mono" aria-label="Links">
+        <a href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">GitHub ↗</a>
+        <a data-doc="readme" href="https://github.com/unitreerobotics/unitree_robotskills/blob/main/README.zh.md" target="_blank" rel="noopener">README</a>
+        <a data-doc="conv" href="https://github.com/unitreerobotics/unitree_robotskills/blob/main/docs/skill-conventions.zh.md" target="_blank" rel="noopener" data-i18n="footer.conv">技能规范</a>
+        <a href="https://agentskills.io/" target="_blank" rel="noopener">Agent Skills ↗</a>
+      </nav>
+      <div class="footer-meta mono">
+        <span>© 2026 UNITREE</span>
+        <span>APACHE-2.0</span>
+        <span>HANGZHOU</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<!-- ─── LIGHTBOX ───────────────────────────────────────── -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Film player">
+  <button class="lb-close mono" id="lb-close" type="button"><span data-i18n="lb.close">关闭</span> <kbd>ESC</kbd></button>
+  <div class="lb-inner">
+    <video id="lb-video" controls playsinline preload="none"></video>
+    <div class="lb-meta mono">
+      <span id="lb-title"></span>
+      <span id="lb-sub"></span>
+    </div>
+  </div>
+</div>
+
+<script src="site/data.js?v=51b14a18"></script>
+<script src="site/main.js?v=c27eafc1"></script>
+</body>
+</html>
