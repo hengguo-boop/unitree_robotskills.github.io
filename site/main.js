@@ -368,6 +368,14 @@
       return { poster: x.poster, video: null, label: x.task, sub: x.robot, action: -1 };
     }));
 
+    /* a different wall on every visit: shuffle the order, and start the spread-out sequence at a random point.
+       Both are fixed for this page load, so a resize keeps every tile where it was. */
+    for (var si = items.length - 1; si > 0; si--) {
+      var sj = Math.floor(Math.random() * (si + 1));
+      var tmp = items[si]; items[si] = items[sj]; items[sj] = tmp;
+    }
+    var spreadSeed = 1 + Math.floor(Math.random() * 5000);
+
     var tiles = items.map(function (item, i) {
       var el = document.createElement(item.action >= 0 ? "button" : "div");
       el.className = "star-tile";
@@ -496,7 +504,7 @@
       var minDist = base * 0.42;
 
       tiles.forEach(function (d, i) {
-        var v = halton(i + 1, 3);
+        var v = halton(i + spreadSeed, 3);
         d.w = base * (0.72 + 1.15 * Math.pow(v, 1.7));
         d.depth = clamp(0.35 + 0.9 * v, 0.35, 1.25);
         d.phase = Math.random() * Math.PI * 2;
@@ -505,8 +513,8 @@
 
         var x = fx + frameW * 0.5, y = (topLimit + bottomLimit) * 0.5;
         for (var tries = 0; tries < 90; tries++) {
-          var u = halton(i + 1 + 17 * tries, 2);
-          var vv = halton(i + 1 + 17 * tries, 3);
+          var u = halton(i + spreadSeed + 17 * tries, 2);
+          var vv = halton(i + spreadSeed + 17 * tries, 3);
           x = fx + frameW * (0.02 + 0.96 * u);
           y = topLimit + (bottomLimit - topLimit - d.w * 0.56) * (0.02 + 0.96 * vv);
           if (!zone) break;
