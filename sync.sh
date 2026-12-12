@@ -9,7 +9,7 @@
 #   ./sync.sh                  copy from main's latest commit (default)
 #   ./sync.sh --worktree       copy from the main folder as it is now, incl. uncommitted files
 #   ./sync.sh --commit         also commit on gh-pages
-#   ./sync.sh --commit --push  also push gh-pages to origin
+#   ./sync.sh --commit --push  also publish: push gh-pages to the site repo's main
 #
 # Git stores identical files once, so the copies do not make the repo bigger.
 set -euo pipefail
@@ -93,4 +93,6 @@ if [ "$DO_COMMIT" = 1 ]; then
   if git diff --cached --quiet; then echo "nothing to commit"
   else git commit -q -m "Update homepage (media from $src)"; echo "committed: $(git log -1 --format='%h %s')"; fi
 fi
-if [ "$DO_PUSH" = 1 ]; then git push origin gh-pages; fi
+# The site is served by GitHub Pages from the main branch of hengguo-boop/unitree_robotskills.github.io
+# (remote "site"): https://hengguo-boop.github.io/unitree_robotskills.github.io/
+if [ "$DO_PUSH" = 1 ]; then git push site gh-pages:main; fi
